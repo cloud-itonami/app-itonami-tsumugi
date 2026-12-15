@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tsumugi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tsumugiobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tsumugi")
+  (:iri-base "https://itonami.cloud/ns/tsumugi-observatory#")
+
+  (class :tsumugi-observatory/InstitutionalPower
+    (:extends [:kotoba/Resource])
+    (:implements [:tsumugi-observatory/DomainGovernedArtifact])
+    (:primary-key :tsumugi-observatory/entityId)
+    (:required [:tsumugi-observatory/entityId :tsumugi-observatory/institutionName :tsumugi-observatory/institutionType :tsumugi-observatory/powerLevel :tsumugi-observatory/activeSince :tsumugi-observatory/isCurrentlyActive])
+    (:invariant "An InstitutionalPower must have a unique entityId and a non-empty institutionName; powerLevel must be a non-negative integer.")
+    (:meaning "governed-entity"))
+
+  (class :tsumugi-observatory/InfluenceHistory
+    (:extends [:kotoba/Resource])
+    (:implements [:tsumugi-observatory/DomainGovernedArtifact])
+    (:primary-key :tsumugi-observatory/entityId)
+    (:required [:tsumugi-observatory/entityId :tsumugi-observatory/influenceSource :tsumugi-observatory/influenceTarget :tsumugi-observatory/influenceWeight :tsumugi-observatory/occurredAt :tsumugi-observatory/isVerified])
+    (:invariant "An InfluenceHistory must reference a valid sourceInstitution and target; influenceWeight must be non-negative; occurredAt must precede the c")
+    (:meaning "event-record"))
+
+  (class :tsumugi-observatory/ScaleObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:tsumugi-observatory/DomainGovernedArtifact])
+    (:primary-key :tsumugi-observatory/entityId)
+    (:required [:tsumugi-observatory/entityId :tsumugi-observatory/observedEntityId :tsumugi-observatory/scaleMetric :tsumugi-observatory/scaleValue :tsumugi-observatory/observedAt :tsumugi-observatory/isAnomalous])
+    (:invariant "A ScaleObservation must reference a valid observedEntityId; scaleValue must be non-negative; observedAt must be within the last 365 days.")
+    (:meaning "measurement"))
+
+  (class :tsumugi-observatory/DeclaredBanner
+    (:extends [:kotoba/Resource])
+    (:implements [:tsumugi-observatory/DomainGovernedArtifact])
+    (:primary-key :tsumugi-observatory/entityId)
+    (:required [:tsumugi-observatory/entityId :tsumugi-observatory/bannerText :tsumugi-observatory/declaringEntityId :tsumugi-observatory/declaredAt :tsumugi-observatory/isRetracted :tsumugi-observatory/bannerCategory])
+    (:invariant "A DeclaredBanner must have a non-empty bannerText and a valid declaringEntityId; if isRetracted is true then declaredAt must precede the ret")
+    (:meaning "declaration"))
+
+  (class :tsumugi-observatory/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:tsumugi-observatory/DomainGovernedArtifact])
+    (:primary-key :tsumugi-observatory/entityId)
+    (:required [:tsumugi-observatory/entityId :tsumugi-observatory/postContent :tsumugi-observatory/authorEntityId :tsumugi-observatory/postedAt :tsumugi-observatory/engagementScore :tsumugi-observatory/isFlagged])
+    (:invariant "A SocialPost must have a non-empty postContent and a valid authorEntityId; engagementScore must be non-negative.")
+    (:meaning "content-entity"))
+
+  (class :tsumugi-observatory/CoverageReport
+    (:extends [:kotoba/Resource])
+    (:implements [:tsumugi-observatory/DomainGovernedArtifact])
+    (:primary-key :tsumugi-observatory/entityId)
+    (:required [:tsumugi-observatory/entityId :tsumugi-observatory/reportTitle :tsumugi-observatory/generatedAt :tsumugi-observatory/institutionCount :tsumugi-observatory/influenceEventCount :tsumugi-observatory/isPublished])
+    (:invariant "A CoverageReport must have a non-empty reportTitle; institutionCount and influenceEventCount must be non-negative integers; isPublished can")
+    (:meaning "aggregation"))
+
+  (relation :tsumugi-observatory/institutionHasInfluenceHistory
+    (:from :tsumugi-observatory/InstitutionalPower)
+    (:to :tsumugi-observatory/InfluenceHistory)
+    (:foreign-key :tsumugi-observatory/entityId))
+
+  (relation :tsumugi-observatory/institutionHasScaleObservation
+    (:from :tsumugi-observatory/InstitutionalPower)
+    (:to :tsumugi-observatory/ScaleObservation)
+    (:foreign-key :tsumugi-observatory/entityId))
+
+  (relation :tsumugi-observatory/institutionDeclaredBanner
+    (:from :tsumugi-observatory/InstitutionalPower)
+    (:to :tsumugi-observatory/DeclaredBanner)
+    (:foreign-key :tsumugi-observatory/entityId))
+
+  (relation :tsumugi-observatory/socialPostAuthoredByInstitution
+    (:from :tsumugi-observatory/InstitutionalPower)
+    (:to :tsumugi-observatory/SocialPost)
+    (:foreign-key :tsumugi-observatory/entityId))
+
+  (relation :tsumugi-observatory/coverageReportCoversInstitution
+    (:from :tsumugi-observatory/CoverageReport)
+    (:to :tsumugi-observatory/InstitutionalPower)
+    (:foreign-key :tsumugi-observatory/entityId))
+
+  (action :tsumugi-observatory/ingest-influence-event
+    (:target :tsumugi-observatory/InfluenceHistory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a new influence event record from an external data source into the observatory."))
+
+  (action :tsumugi-observatory/analyze-scale-metrics
+    (:target :tsumugi-observatory/ScaleObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run scale analysis on observed entities and produce updated scale observation records."))
+
+  (action :tsumugi-observatory/publish-declared-banner
+    (:target :tsumugi-observatory/DeclaredBanner)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a newly declared banner to the observatory record."))
+
+  (action :tsumugi-observatory/generate-coverage-report
+    (:target :tsumugi-observatory/CoverageReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregate current observatory data into a new coverage report."))
+
+  (action :tsumugi-observatory/flag-social-post
+    (:target :tsumugi-observatory/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a social post for further review based on influence analysis signals."))
+
+)
