@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsumugi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTsumugi",
+  "ontologySha256": "41ef0673f5cc9c22e60ff4b421129b277151e9b762bc148f6346f8c7f90b57c2",
+  "ontologyMetadataSha256": "93a4d07afca203ef65e1a4fe2ad01f6e940194e4754deb6600aff28958a801d5",
+  "sdkTreeSha256": "2ead7077f6b256a88f0dae3b8c65aa19a320b4759cffcfd2204993812a6aac60",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "60acf0925e985a6fd83b09b6bf65cd014240b531145ae15473e05dab6e404eab"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4f40be64d45a70584bd0f36f93c89a60f8f81b92ddf17dee8657b9aa8212152f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b20fcd2c1daeeb48e6eee6022e7726b5f4337c82fcc4b5b07a27acc16b82b6e4"
+    },
+    {
+      "path": "sdk/ontology/actions/analyzeScaleMetrics.ts",
+      "sha256": "26505919a09f937bf074f81b1f9a82aed1d052b265e37ab1ef48862b2285a7bc"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSocialPost.ts",
+      "sha256": "ad049c0f5bc4255116f506408621bd0d514105e9f650a013f9d86cb8964726c2"
+    },
+    {
+      "path": "sdk/ontology/actions/generateCoverageReport.ts",
+      "sha256": "be79c1aae18d439eb397f95d1d6eb04f7ef4f1189b9ba24c760cf7b73ed57dae"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestInfluenceEvent.ts",
+      "sha256": "ff32a795f920f579dd0405b738e494ace566aaa1f6d72d3f931f2430882ee57a"
+    },
+    {
+      "path": "sdk/ontology/actions/publishDeclaredBanner.ts",
+      "sha256": "d51be33149bbd07493ac4f94bc9aff51bdaa3de42cdfd33b82d8c2b21249b53a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "681fa9b76247b769ef92c1c1c855de2e8a2f574eed86a3b606927e14300e7468"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "36f312b22b9f711f74678398bef18099ff0efbc3931f63d906df9bd58731edb9"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageReport.ts",
+      "sha256": "67e359d143b41d8b3baa56a936c59f39ce9157b4b0d349ae7f575af30f0341f0"
+    },
+    {
+      "path": "sdk/ontology/objects/DeclaredBanner.ts",
+      "sha256": "2b83770c160211217b3ce93b60bc75154573b226fc2636554958e67e3302b153"
+    },
+    {
+      "path": "sdk/ontology/objects/InfluenceHistory.ts",
+      "sha256": "712d812c724813868005e54f6fa7787f3dd1b5aafa978e4eddfe96e5492b8bbe"
+    },
+    {
+      "path": "sdk/ontology/objects/InstitutionalPower.ts",
+      "sha256": "283d6128ffd46f54dad9229d79c93359bf3b5dcb45a87b26bbf265f566c3c3ed"
+    },
+    {
+      "path": "sdk/ontology/objects/ScaleObservation.ts",
+      "sha256": "5766f2a167c1d489f40940c457d54d4e41a35562409f645c49ee9d8147ebabdf"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "4b63566d49184d81f4272d83682449e68c397d2f2ae439e28e48f5d89265bb16"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
