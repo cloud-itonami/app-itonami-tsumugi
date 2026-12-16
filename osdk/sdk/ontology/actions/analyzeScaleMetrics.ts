@@ -11,11 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace analyzeScaleMetrics {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    computedAt: {
+      displayName: 'ComputedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    depthLevel: {
+      displayName: 'DepthLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -26,7 +50,7 @@ export namespace analyzeScaleMetrics {
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     executionMode: {
@@ -41,35 +65,41 @@ export namespace analyzeScaleMetrics {
       nullable: false;
       type: 'string';
     };
-    isAnomalous: {
-      displayName: 'IsAnomalous';
+    isStale: {
+      displayName: 'IsStale';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    observedAt: {
-      displayName: 'ObservedAt';
+    metricId: {
+      displayName: 'MetricId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    nodeId: {
+      displayName: 'NodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    observedEntityId: {
-      displayName: 'ObservedEntityId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    scaleMetric: {
-      displayName: 'ScaleMetric';
+    reachCount: {
+      displayName: 'ReachCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    scaleValue: {
-      displayName: 'ScaleValue';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +116,38 @@ export namespace analyzeScaleMetrics {
   };
 
   /**
-   * Run scale analysis on observed entities and produce updated scale observation records.
+   * Recompute scale metrics for an institutional power node based on current influence graph state.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly depthLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAnomalous?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isStale?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly metricId: ActionParam.PrimitiveType<'string'>;
 
-    readonly observedEntityId: ActionParam.PrimitiveType<'string'>;
+    readonly nodeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly scaleMetric: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scaleValue: ActionParam.PrimitiveType<'double'>;
+    readonly reachCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +157,7 @@ export namespace analyzeScaleMetrics {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run scale analysis on observed entities and produce updated scale observation records.
+     * Recompute scale metrics for an institutional power node based on current influence graph state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: analyzeScaleMetrics.Params,
@@ -132,32 +172,37 @@ export namespace analyzeScaleMetrics {
 }
 
 /**
- * Run scale analysis on observed entities and produce updated scale observation records.
+ * Recompute scale metrics for an institutional power node based on current influence graph state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
+ * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} depthLevel
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAnomalous]
- * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
- * @param {ActionParam.PrimitiveType<"string">} observedEntityId
- * @param {ActionParam.PrimitiveType<"string">} scaleMetric
- * @param {ActionParam.PrimitiveType<"double">} scaleValue
+ * @param {ActionParam.PrimitiveType<"boolean">} [isStale]
+ * @param {ActionParam.PrimitiveType<"string">} metricId
+ * @param {ActionParam.PrimitiveType<"string">} nodeId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} reachCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface analyzeScaleMetrics extends ActionDefinition<analyzeScaleMetrics.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'analyzeScaleMetrics';
-    description: 'Run scale analysis on observed entities and produce updated scale observation records.';
+    description: 'Recompute scale metrics for an institutional power node based on current influence graph state.';
     displayName: 'Analyze Scale Metrics';
     modifiedEntities: {
-      ScaleObservation: {
+      ScaleMetric: {
         created: true;
         modified: false;
       };

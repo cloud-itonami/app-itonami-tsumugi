@@ -2,21 +2,57 @@
   "actionTypes": {
     "analyze-scale-metrics": {
       "apiName": "analyze-scale-metrics",
-      "description": "Run scale analysis on observed entities and produce updated scale observation records.",
+      "description": "Recompute scale metrics for an institutional power node based on current influence graph state.",
       "displayName": "Analyze Scale Metrics",
       "operations": [
         {
-          "objectTypeApiName": "ScaleObservation",
+          "objectTypeApiName": "ScaleMetric",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "depthLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DepthLevel",
           "required": true,
           "typeClasses": []
         },
@@ -35,7 +71,7 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -100,49 +136,58 @@
             }
           }
         },
-        "isAnomalous": {
+        "isStale": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAnomalous",
+          "displayName": "IsStale",
           "required": false,
           "typeClasses": []
         },
-        "observedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ObservedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "observedEntityId": {
+        "metricId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservedEntityId",
+          "displayName": "MetricId",
           "required": true,
           "typeClasses": []
         },
-        "scaleMetric": {
+        "nodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScaleMetric",
+          "displayName": "NodeId",
           "required": true,
           "typeClasses": []
         },
-        "scaleValue": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ScaleValue",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reachCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ReachCount",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +214,7 @@
     },
     "flag-social-post": {
       "apiName": "flag-social-post",
-      "description": "Flag a social post for further review based on influence analysis signals.",
+      "description": "Flag a social post for review based on institutional influence analysis criteria.",
       "displayName": "Flag Social Post",
       "operations": [
         {
@@ -178,13 +223,22 @@
         }
       ],
       "parameters": {
-        "authorEntityId": {
+        "authorNodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuthorEntityId",
+          "displayName": "AuthorNodeId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -202,24 +256,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "engagementScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EngagementScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -249,6 +285,15 @@
               }
             }
           }
+        },
+        "flagReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlagReason",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -285,12 +330,30 @@
             }
           }
         },
+        "ingestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IngestedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "isFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsFlagged",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -303,6 +366,15 @@
           "required": true,
           "typeClasses": []
         },
+        "postId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostId",
+          "required": true,
+          "typeClasses": []
+        },
         "postedAt": {
           "dataType": {
             "type": "timestamp"
@@ -310,6 +382,15 @@
           "description": "",
           "displayName": "PostedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +417,7 @@
     },
     "generate-coverage-report": {
       "apiName": "generate-coverage-report",
-      "description": "Aggregate current observatory data into a new coverage report.",
+      "description": "Generate an aggregated coverage report across all observed institutional power nodes.",
       "displayName": "Generate Coverage Report",
       "operations": [
         {
@@ -345,6 +426,24 @@
         }
       ],
       "parameters": {
+        "aggregateCoverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AggregateCoverageRatio",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,15 +459,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -405,7 +495,7 @@
           },
           "description": "",
           "displayName": "GeneratedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -443,24 +533,6 @@
             }
           }
         },
-        "influenceEventCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "InfluenceEventCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "institutionCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "InstitutionCount",
-          "required": true,
-          "typeClasses": []
-        },
         "isPublished": {
           "dataType": {
             "type": "boolean"
@@ -470,12 +542,57 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportId",
+          "required": true,
+          "typeClasses": []
+        },
         "reportTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ReportTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalInfluenceEvents": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalInfluenceEvents",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalNodesObserved": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalNodesObserved",
           "required": true,
           "typeClasses": []
         },
@@ -503,15 +620,24 @@
     },
     "ingest-influence-event": {
       "apiName": "ingest-influence-event",
-      "description": "Ingest a new influence event record from an external data source into the observatory.",
+      "description": "Ingest a new influence event from the ATProto institutional feed into the observatory.",
       "displayName": "Ingest Influence Event",
       "operations": [
         {
-          "objectTypeApiName": "InfluenceHistory",
+          "objectTypeApiName": "InfluenceEvent",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -536,6 +662,24 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "eventCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventId",
           "required": true,
           "typeClasses": []
         },
@@ -601,39 +745,21 @@
             }
           }
         },
-        "influenceSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InfluenceSource",
-          "required": true,
-          "typeClasses": []
-        },
-        "influenceTarget": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InfluenceTarget",
-          "required": true,
-          "typeClasses": []
-        },
-        "influenceWeight": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "InfluenceWeight",
-          "required": true,
-          "typeClasses": []
-        },
         "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "magnitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Magnitude",
           "required": false,
           "typeClasses": []
         },
@@ -644,6 +770,42 @@
           "description": "",
           "displayName": "OccurredAt",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceNodeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetNodeId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +832,7 @@
     },
     "publish-declared-banner": {
       "apiName": "publish-declared-banner",
-      "description": "Publish a newly declared banner to the observatory record.",
+      "description": "Publish a declared banner after validation digest verification passes.",
       "displayName": "Publish Declared Banner",
       "operations": [
         {
@@ -679,13 +841,13 @@
         }
       ],
       "parameters": {
-        "bannerCategory": {
+        "bannerId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BannerCategory",
-          "required": false,
+          "displayName": "BannerId",
+          "required": true,
           "typeClasses": []
         },
         "bannerText": {
@@ -697,6 +859,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -706,21 +877,12 @@
           "required": true,
           "typeClasses": []
         },
-        "declaredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeclaredAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "declaringEntityId": {
+        "declaringNodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DeclaringEntityId",
+          "displayName": "DeclaringNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -739,7 +901,7 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -804,12 +966,39 @@
             }
           }
         },
-        "isRetracted": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRetracted",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -838,117 +1027,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tsumugi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,11 +1138,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredInstitutions",
+          "apiName": "coveredNodes",
           "cardinality": "MANY",
-          "displayName": "coveredInstitutions",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-covers-institution.InstitutionalPower",
-          "objectTypeApiName": "InstitutionalPower",
+          "displayName": "coveredNodes",
+          "linkTypeRid": "ri.CoverageReport.coverage-report-covers-institutional-power-node.InstitutionalPowerNode",
+          "objectTypeApiName": "InstitutionalPowerNode",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1150,7 @@
         "aliases": [],
         "apiName": "CoverageReport",
         "datasources": [],
-        "description": "An aggregated coverage report summarizing observatory findings across institutions and influence patterns.",
+        "description": "An aggregated report summarizing institutional coverage and information flow across the observatory scope.",
         "displayName": "Coverage Report",
         "icon": {
           "color": "#2D72D2",
@@ -977,8 +1158,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "reportId",
         "properties": {
+          "aggregateCoverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AggregateCoverageRatio",
+            "rid": "ri.CoverageReport.aggregateCoverageRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -997,18 +1202,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CoverageReport.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.CoverageReport.entityId",
             "status": {
               "type": "active"
             },
@@ -1051,30 +1244,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "influenceEventCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "InfluenceEventCount",
-            "rid": "ri.CoverageReport.influenceEventCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "institutionCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "InstitutionCount",
-            "rid": "ri.CoverageReport.institutionCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isPublished": {
             "dataType": {
               "type": "boolean"
@@ -1087,12 +1256,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReportId",
+            "rid": "ri.CoverageReport.reportId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "reportTitle": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ReportTitle",
             "rid": "ri.CoverageReport.reportTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalInfluenceEvents": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalInfluenceEvents",
+            "rid": "ri.CoverageReport.totalInfluenceEvents",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalNodesObserved": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalNodesObserved",
+            "rid": "ri.CoverageReport.totalNodesObserved",
             "status": {
               "type": "active"
             },
@@ -1126,14 +1355,14 @@
         },
         "rid": "ri.CoverageReport",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "reportId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "DeclaredBanner": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,12 +1371,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "declaringInstitution",
+          "apiName": "declaringNode",
           "cardinality": "ONE",
-          "displayName": "declaringInstitution",
+          "displayName": "declaringNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InstitutionalPower.institution-declared-banner.DeclaredBanner",
-          "objectTypeApiName": "InstitutionalPower",
+          "linkTypeRid": "ri.InstitutionalPowerNode.institutional-power-node-declared-banner.DeclaredBanner",
+          "objectTypeApiName": "InstitutionalPowerNode",
           "status": "ACTIVE"
         }
       ],
@@ -1155,7 +1384,7 @@
         "aliases": [],
         "apiName": "DeclaredBanner",
         "datasources": [],
-        "description": "A publicly declared banner or statement of position by an institution or actor.",
+        "description": "A published banner declaration within the tsumugi observatory, representing a formal statement or disclosure.",
         "displayName": "Declared Banner",
         "icon": {
           "color": "#2D72D2",
@@ -1163,14 +1392,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "bannerId",
         "properties": {
-          "bannerCategory": {
+          "bannerId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BannerCategory",
-            "rid": "ri.DeclaredBanner.bannerCategory",
+            "displayName": "BannerId",
+            "rid": "ri.DeclaredBanner.bannerId",
             "status": {
               "type": "active"
             },
@@ -1189,6 +1418,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeclaredBanner.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1201,24 +1442,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declaredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DeclaredAt",
-            "rid": "ri.DeclaredBanner.declaredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "declaringEntityId": {
+          "declaringNodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeclaringEntityId",
-            "rid": "ri.DeclaredBanner.declaringEntityId",
+            "displayName": "DeclaringNodeId",
+            "rid": "ri.DeclaredBanner.declaringNodeId",
             "status": {
               "type": "active"
             },
@@ -1273,12 +1502,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRetracted": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRetracted",
-            "rid": "ri.DeclaredBanner.isRetracted",
+            "displayName": "IsActive",
+            "rid": "ri.DeclaredBanner.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeclaredBanner.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.DeclaredBanner.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeclaredBanner.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1312,14 +1577,14 @@
         },
         "rid": "ri.DeclaredBanner",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "bannerId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "InfluenceHistory": {
+    "InfluenceEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1328,35 +1593,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceInstitution",
+          "apiName": "sourceNode",
           "cardinality": "ONE",
-          "displayName": "sourceInstitution",
+          "displayName": "sourceNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InstitutionalPower.institution-has-influence-history.InfluenceHistory",
-          "objectTypeApiName": "InstitutionalPower",
+          "linkTypeRid": "ri.InstitutionalPowerNode.institutional-power-node-has-influence-event.InfluenceEvent",
+          "objectTypeApiName": "InstitutionalPowerNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "InfluenceHistory",
+        "apiName": "InfluenceEvent",
         "datasources": [],
-        "description": "A record of influence events or patterns associated with institutional actors over time.",
-        "displayName": "Influence History",
+        "description": "A discrete event in the influence-history stream capturing a change in information flow or institutional interaction.",
+        "displayName": "Influence Event",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "eventId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InfluenceEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.InfluenceHistory.createdAt",
+            "rid": "ri.InfluenceEvent.createdAt",
             "status": {
               "type": "active"
             },
@@ -1368,7 +1645,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.InfluenceHistory.egressPermitted",
+            "rid": "ri.InfluenceEvent.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1380,7 +1657,31 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.InfluenceHistory.entityId",
+            "rid": "ri.InfluenceEvent.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventCategory",
+            "rid": "ri.InfluenceEvent.eventCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventId",
+            "rid": "ri.InfluenceEvent.eventId",
             "status": {
               "type": "active"
             },
@@ -1392,7 +1693,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.InfluenceHistory.executionMode",
+            "rid": "ri.InfluenceEvent.executionMode",
             "status": {
               "type": "active"
             },
@@ -1404,43 +1705,7 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.InfluenceHistory.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "influenceSource": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InfluenceSource",
-            "rid": "ri.InfluenceHistory.influenceSource",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "influenceTarget": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InfluenceTarget",
-            "rid": "ri.InfluenceHistory.influenceTarget",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "influenceWeight": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "InfluenceWeight",
-            "rid": "ri.InfluenceHistory.influenceWeight",
+            "rid": "ri.InfluenceEvent.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -1452,7 +1717,19 @@
               "type": "boolean"
             },
             "displayName": "IsVerified",
-            "rid": "ri.InfluenceHistory.isVerified",
+            "rid": "ri.InfluenceEvent.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "magnitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Magnitude",
+            "rid": "ri.InfluenceEvent.magnitude",
             "status": {
               "type": "active"
             },
@@ -1464,7 +1741,55 @@
               "type": "timestamp"
             },
             "displayName": "OccurredAt",
-            "rid": "ri.InfluenceHistory.occurredAt",
+            "rid": "ri.InfluenceEvent.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InfluenceEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InfluenceEvent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceNodeId",
+            "rid": "ri.InfluenceEvent.sourceNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetNodeId",
+            "rid": "ri.InfluenceEvent.targetNodeId",
             "status": {
               "type": "active"
             },
@@ -1476,7 +1801,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.InfluenceHistory.updatedAt",
+            "rid": "ri.InfluenceEvent.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1488,7 +1813,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.InfluenceHistory.validationDigest",
+            "rid": "ri.InfluenceEvent.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1496,16 +1821,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.InfluenceHistory",
+        "rid": "ri.InfluenceEvent",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "eventId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "InstitutionalPower": {
+    "InstitutionalPowerNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1514,53 +1839,72 @@
       },
       "linkTypes": [
         {
-          "apiName": "influenceHistoryRecords",
+          "apiName": "influenceEvents",
           "cardinality": "MANY",
-          "displayName": "influenceHistoryRecords",
-          "linkTypeRid": "ri.InstitutionalPower.institution-has-influence-history.InfluenceHistory",
-          "objectTypeApiName": "InfluenceHistory",
+          "displayName": "influenceEvents",
+          "linkTypeRid": "ri.InstitutionalPowerNode.institutional-power-node-has-influence-event.InfluenceEvent",
+          "objectTypeApiName": "InfluenceEvent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "scaleObservations",
+          "apiName": "scaleMetrics",
           "cardinality": "MANY",
-          "displayName": "scaleObservations",
-          "linkTypeRid": "ri.InstitutionalPower.institution-has-scale-observation.ScaleObservation",
-          "objectTypeApiName": "ScaleObservation",
+          "displayName": "scaleMetrics",
+          "linkTypeRid": "ri.InstitutionalPowerNode.institutional-power-node-has-scale-metric.ScaleMetric",
+          "objectTypeApiName": "ScaleMetric",
           "status": "ACTIVE"
         },
         {
           "apiName": "declaredBanners",
           "cardinality": "MANY",
           "displayName": "declaredBanners",
-          "linkTypeRid": "ri.InstitutionalPower.institution-declared-banner.DeclaredBanner",
+          "linkTypeRid": "ri.InstitutionalPowerNode.institutional-power-node-declared-banner.DeclaredBanner",
           "objectTypeApiName": "DeclaredBanner",
           "status": "ACTIVE"
         },
         {
-          "apiName": "authoredPosts",
-          "cardinality": "MANY",
-          "displayName": "authoredPosts",
-          "linkTypeRid": "ri.InstitutionalPower.social-post-authored-by-institution.SocialPost",
+          "apiName": "report",
+          "cardinality": "ONE",
+          "displayName": "report",
+          "foreignKeyPropertyApiName": "reportId",
+          "linkTypeRid": "ri.CoverageReport.coverage-report-covers-institutional-power-node.InstitutionalPowerNode",
+          "objectTypeApiName": "CoverageReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "authorNode",
+          "cardinality": "ONE",
+          "displayName": "authorNode",
+          "foreignKeyPropertyApiName": "postId",
+          "linkTypeRid": "ri.SocialPost.social-post-authored-by-institutional-power-node.InstitutionalPowerNode",
           "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coveringReport",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "coveringReport",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-covers-institution.InstitutionalPower",
-          "objectTypeApiName": "CoverageReport",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tsumugi-influence-observatory-to-repository-anchor.InstitutionalPowerNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tsumugi-influence-observatory-to-canonical-parent.InstitutionalPowerNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "InstitutionalPower",
+        "apiName": "InstitutionalPowerNode",
         "datasources": [],
-        "description": "A public institution or organizational structure whose power position is tracked in the observatory.",
-        "displayName": "Institutional Power",
+        "description": "A node in the institutional power graph representing an organization, agency, or structural entity within the itonami observatory scope.",
+        "displayName": "Institutional Power Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1569,12 +1913,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeSince": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ActiveSince",
-            "rid": "ri.InstitutionalPower.activeSince",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InstitutionalPowerNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1586,7 +1930,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.InstitutionalPower.createdAt",
+            "rid": "ri.InstitutionalPowerNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1598,7 +1942,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.InstitutionalPower.egressPermitted",
+            "rid": "ri.InstitutionalPowerNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1610,7 +1954,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.InstitutionalPower.entityId",
+            "rid": "ri.InstitutionalPowerNode.entityId",
             "status": {
               "type": "active"
             },
@@ -1622,7 +1966,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.InstitutionalPower.executionMode",
+            "rid": "ri.InstitutionalPowerNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1634,7 +1978,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.InstitutionalPower.governanceStatus",
+            "rid": "ri.InstitutionalPowerNode.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "influenceWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "InfluenceWeight",
+            "rid": "ri.InstitutionalPowerNode.influenceWeight",
             "status": {
               "type": "active"
             },
@@ -1646,7 +2002,7 @@
               "type": "string"
             },
             "displayName": "InstitutionName",
-            "rid": "ri.InstitutionalPower.institutionName",
+            "rid": "ri.InstitutionalPowerNode.institutionName",
             "status": {
               "type": "active"
             },
@@ -1658,31 +2014,91 @@
               "type": "string"
             },
             "displayName": "InstitutionType",
-            "rid": "ri.InstitutionalPower.institutionType",
+            "rid": "ri.InstitutionalPowerNode.institutionType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCurrentlyActive": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCurrentlyActive",
-            "rid": "ri.InstitutionalPower.isCurrentlyActive",
+            "displayName": "IsActive",
+            "rid": "ri.InstitutionalPowerNode.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "powerLevel": {
+          "lastObservedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "PowerLevel",
-            "rid": "ri.InstitutionalPower.powerLevel",
+            "displayName": "LastObservedAt",
+            "rid": "ri.InstitutionalPowerNode.lastObservedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InstitutionalPowerNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostId",
+            "rid": "ri.InstitutionalPowerNode.postId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReportId",
+            "rid": "ri.InstitutionalPowerNode.reportId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InstitutionalPowerNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scaleTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScaleTier",
+            "rid": "ri.InstitutionalPowerNode.scaleTier",
             "status": {
               "type": "active"
             },
@@ -1694,7 +2110,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.InstitutionalPower.updatedAt",
+            "rid": "ri.InstitutionalPowerNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1706,7 +2122,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.InstitutionalPower.validationDigest",
+            "rid": "ri.InstitutionalPowerNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1714,16 +2130,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.InstitutionalPower",
+        "rid": "ri.InstitutionalPowerNode",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ScaleObservation": {
+    "ScaleMetric": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1732,35 +2148,83 @@
       },
       "linkTypes": [
         {
-          "apiName": "observedInstitution",
+          "apiName": "node",
           "cardinality": "ONE",
-          "displayName": "observedInstitution",
+          "displayName": "node",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InstitutionalPower.institution-has-scale-observation.ScaleObservation",
-          "objectTypeApiName": "InstitutionalPower",
+          "linkTypeRid": "ri.InstitutionalPowerNode.institutional-power-node-has-scale-metric.ScaleMetric",
+          "objectTypeApiName": "InstitutionalPowerNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ScaleObservation",
+        "apiName": "ScaleMetric",
         "datasources": [],
-        "description": "A measurement of scale metrics for institutional structures or information networks.",
-        "displayName": "Scale Observation",
+        "description": "A computed metric representing the scale and reach of an institutional power node or influence pathway.",
+        "displayName": "Scale Metric",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "metricId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ScaleMetric.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.ScaleMetric.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.ScaleMetric.coverageRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ScaleObservation.createdAt",
+            "rid": "ri.ScaleMetric.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "depthLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DepthLevel",
+            "rid": "ri.ScaleMetric.depthLevel",
             "status": {
               "type": "active"
             },
@@ -1772,7 +2236,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ScaleObservation.egressPermitted",
+            "rid": "ri.ScaleMetric.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1784,7 +2248,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.ScaleObservation.entityId",
+            "rid": "ri.ScaleMetric.entityId",
             "status": {
               "type": "active"
             },
@@ -1796,7 +2260,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ScaleObservation.executionMode",
+            "rid": "ri.ScaleMetric.executionMode",
             "status": {
               "type": "active"
             },
@@ -1808,67 +2272,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ScaleObservation.governanceStatus",
+            "rid": "ri.ScaleMetric.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAnomalous": {
+          "isStale": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAnomalous",
-            "rid": "ri.ScaleObservation.isAnomalous",
+            "displayName": "IsStale",
+            "rid": "ri.ScaleMetric.isStale",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ObservedAt",
-            "rid": "ri.ScaleObservation.observedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "observedEntityId": {
+          "metricId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservedEntityId",
-            "rid": "ri.ScaleObservation.observedEntityId",
+            "displayName": "MetricId",
+            "rid": "ri.ScaleMetric.metricId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scaleMetric": {
+          "nodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScaleMetric",
-            "rid": "ri.ScaleObservation.scaleMetric",
+            "displayName": "NodeId",
+            "rid": "ri.ScaleMetric.nodeId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scaleValue": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ScaleValue",
-            "rid": "ri.ScaleObservation.scaleValue",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ScaleMetric.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reachCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ReachCount",
+            "rid": "ri.ScaleMetric.reachCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ScaleMetric.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1880,7 +2356,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ScaleObservation.updatedAt",
+            "rid": "ri.ScaleMetric.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1892,7 +2368,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ScaleObservation.validationDigest",
+            "rid": "ri.ScaleMetric.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1900,16 +2376,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ScaleObservation",
+        "rid": "ri.ScaleMetric",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "metricId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1918,12 +2394,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "authorInstitution",
-          "cardinality": "ONE",
-          "displayName": "authorInstitution",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InstitutionalPower.social-post-authored-by-institution.SocialPost",
-          "objectTypeApiName": "InstitutionalPower",
+          "apiName": "authoredPosts",
+          "cardinality": "MANY",
+          "displayName": "authoredPosts",
+          "linkTypeRid": "ri.SocialPost.social-post-authored-by-institutional-power-node.InstitutionalPowerNode",
+          "objectTypeApiName": "InstitutionalPowerNode",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2406,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A social media post tracked through the state machine for influence analysis.",
+        "description": "A social media post ingested from ATProto institutional feeds for influence analysis.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1939,14 +2414,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "postId",
         "properties": {
-          "authorEntityId": {
+          "authorNodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuthorEntityId",
-            "rid": "ri.SocialPost.authorEntityId",
+            "displayName": "AuthorNodeId",
+            "rid": "ri.SocialPost.authorNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1977,36 +2464,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engagementScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EngagementScore",
-            "rid": "ri.SocialPost.engagementScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SocialPost.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SocialPost.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flagReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlagReason",
+            "rid": "ri.SocialPost.flagReason",
             "status": {
               "type": "active"
             },
@@ -2025,12 +2500,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ingestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IngestedAt",
+            "rid": "ri.SocialPost.ingestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isFlagged": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "IsFlagged",
             "rid": "ri.SocialPost.isFlagged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2049,12 +2548,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "postId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostId",
+            "rid": "ri.SocialPost.postId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "postedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "PostedAt",
             "rid": "ri.SocialPost.postedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2088,57 +2611,179 @@
         },
         "rid": "ri.SocialPost",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "postId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tsumugiInfluenceObservatoryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tsumugiInfluenceObservatoryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tsumugi-influence-observatory-to-repository-anchor.InstitutionalPowerNode",
+          "objectTypeApiName": "InstitutionalPowerNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tsumugiInfluenceObservatoryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tsumugiInfluenceObservatoryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tsumugi-influence-observatory-to-canonical-parent.InstitutionalPowerNode",
+          "objectTypeApiName": "InstitutionalPowerNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTsumugi",
-    "description": "Ontology for institutional power, influence-history, scale, and declared-banner observatory mapping public structures and information flow.",
-    "displayName": "Tsumugi Observatory",
+    "description": "Ontology for institutional power structures, influence-history, scale metrics, and declared-banner observatory data within the itonami ecosystem.",
+    "displayName": "Tsumugi Influence Observatory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsumugi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

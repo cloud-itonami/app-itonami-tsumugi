@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishDeclaredBanner {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bannerCategory: {
-      displayName: 'BannerCategory';
+    bannerId: {
+      displayName: 'BannerId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     bannerText: {
@@ -23,20 +23,20 @@ export namespace publishDeclaredBanner {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    declaredAt: {
-      displayName: 'DeclaredAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    declaringEntityId: {
-      displayName: 'DeclaringEntityId';
+    declaringNodeId: {
+      displayName: 'DeclaringNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -50,7 +50,7 @@ export namespace publishDeclaredBanner {
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     executionMode: {
@@ -65,11 +65,29 @@ export namespace publishDeclaredBanner {
       nullable: false;
       type: 'string';
     };
-    isRetracted: {
-      displayName: 'IsRetracted';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace publishDeclaredBanner {
   };
 
   /**
-   * Publish a newly declared banner to the observatory record.
+   * Publish a declared banner after validation digest verification passes.
    */
   export interface Params {
-    readonly bannerCategory?: ActionParam.PrimitiveType<'string'> | null;
+    readonly bannerId: ActionParam.PrimitiveType<'string'>;
 
     readonly bannerText: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly declaredAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly declaringEntityId: ActionParam.PrimitiveType<'string'>;
+    readonly declaringNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRetracted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace publishDeclaredBanner {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish a newly declared banner to the observatory record.
+     * Publish a declared banner after validation digest verification passes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishDeclaredBanner.Params,
@@ -132,29 +156,32 @@ export namespace publishDeclaredBanner {
 }
 
 /**
- * Publish a newly declared banner to the observatory record.
+ * Publish a declared banner after validation digest verification passes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bannerCategory]
+ * @param {ActionParam.PrimitiveType<"string">} bannerId
  * @param {ActionParam.PrimitiveType<"string">} bannerText
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} declaredAt
- * @param {ActionParam.PrimitiveType<"string">} declaringEntityId
+ * @param {ActionParam.PrimitiveType<"string">} declaringNodeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRetracted]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishDeclaredBanner extends ActionDefinition<publishDeclaredBanner.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishDeclaredBanner';
-    description: 'Publish a newly declared banner to the observatory record.';
+    description: 'Publish a declared banner after validation digest verification passes.';
     displayName: 'Publish Declared Banner';
     modifiedEntities: {
       DeclaredBanner: {

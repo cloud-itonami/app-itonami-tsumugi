@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstitutionalPower } from './InstitutionalPower.js';
+import type { InstitutionalPowerNode } from './InstitutionalPowerNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,61 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ScaleObservation {
+export namespace ScaleMetric {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'computedAt'
+    | 'coverageRatio'
     | 'createdAt'
+    | 'depthLevel'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAnomalous'
-    | 'observedAt'
-    | 'observedEntityId'
-    | 'scaleMetric'
-    | 'scaleValue'
+    | 'isStale'
+    | 'metricId'
+    | 'nodeId'
+    | 'ontologyVerificationState'
+    | 'reachCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observedInstitution: $SingleLinkAccessor<InstitutionalPower>;
+    readonly node: $SingleLinkAccessor<InstitutionalPowerNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedAt'
+     */
+    readonly computedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DepthLevel'
+     */
+    readonly depthLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -52,7 +81,7 @@ export namespace ScaleObservation {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'];
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +97,39 @@ export namespace ScaleObservation {
     /**
      *   property status: active
      *
-     *   display name: 'IsAnomalous'
+     *   display name: 'IsStale'
      */
-    readonly isAnomalous: $PropType['boolean'] | undefined;
+    readonly isStale: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservedAt'
+     *   display name: 'MetricId'
      */
-    readonly observedAt: $PropType['timestamp'] | undefined;
+    readonly metricId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ObservedEntityId'
+     *   display name: 'NodeId'
      */
-    readonly observedEntityId: $PropType['string'] | undefined;
+    readonly nodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScaleMetric'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scaleMetric: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScaleValue'
+     *   display name: 'ReachCount'
      */
-    readonly scaleValue: $PropType['double'] | undefined;
+    readonly reachCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +145,35 @@ export namespace ScaleObservation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ScaleObservation, ScaleObservation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ScaleMetric, ScaleMetric.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ScaleObservation.Props = keyof ScaleObservation.Props,
-  > = $Osdk.Instance<ScaleObservation, OPTIONS, K>;
+    K extends keyof ScaleMetric.Props = keyof ScaleMetric.Props,
+  > = $Osdk.Instance<ScaleMetric, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ScaleObservation.Props = keyof ScaleObservation.Props,
+    K extends keyof ScaleMetric.Props = keyof ScaleMetric.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ScaleObservation extends $ObjectTypeDefinition {
+export interface ScaleMetric extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ScaleObservation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'ScaleMetric';
+  primaryKeyApiName: 'metricId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ScaleObservation.ObjectSet;
-    props: ScaleObservation.Props;
-    linksType: ScaleObservation.Links;
-    strictProps: ScaleObservation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ScaleObservation';
-    description: 'A measurement of scale metrics for institutional structures or information networks.';
-    displayName: 'Scale Observation';
+    objectSet: ScaleMetric.ObjectSet;
+    props: ScaleMetric.Props;
+    linksType: ScaleMetric.Links;
+    strictProps: ScaleMetric.StrictProps;
+    requiredProps: 'metricId';
+    apiName: 'ScaleMetric';
+    description: 'A computed metric representing the scale and reach of an institutional power node or influence pathway.';
+    displayName: 'Scale Metric';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +181,48 @@ export interface ScaleObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observedInstitution: $ObjectMetadata.Link<InstitutionalPower, false>;
+      node: $ObjectMetadata.Link<InstitutionalPowerNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'metricId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedAt'
+       */
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DepthLevel'
+       */
+      depthLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,7 +234,7 @@ export interface ScaleObservation extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +250,39 @@ export interface ScaleObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAnomalous'
+       *   display name: 'IsStale'
        */
-      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isStale: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservedAt'
+       *   display name: 'MetricId'
        */
-      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      metricId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservedEntityId'
+       *   display name: 'NodeId'
        */
-      observedEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScaleMetric'
+       *   display name: 'OntologyVerificationState'
        */
-      scaleMetric: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScaleValue'
+       *   display name: 'ReachCount'
        */
-      scaleValue: $PropertyDef<'double', 'nullable', 'single'>;
+      reachCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +296,21 @@ export interface ScaleObservation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ScaleObservation';
+    rid: 'ri.ScaleMetric';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'metricId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ScaleObservation = {
+export const ScaleMetric = {
   type: 'object',
-  apiName: 'ScaleObservation',
+  apiName: 'ScaleMetric',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'metricId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ScaleObservation',
+    rid: 'ri.ScaleMetric',
   },
-} satisfies ScaleObservation & { internalDoNotUseMetadata: { rid: string } } as ScaleObservation;
+} satisfies ScaleMetric & { internalDoNotUseMetadata: { rid: string } } as ScaleMetric;

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateCoverageReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    aggregateCoverageRatio: {
+      displayName: 'AggregateCoverageRatio';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,12 +35,6 @@ export namespace generateCoverageReport {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -38,7 +44,7 @@ export namespace generateCoverageReport {
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -47,29 +53,47 @@ export namespace generateCoverageReport {
       nullable: false;
       type: 'string';
     };
-    influenceEventCount: {
-      displayName: 'InfluenceEventCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    institutionCount: {
-      displayName: 'InstitutionCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     isPublished: {
       displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reportId: {
+      displayName: 'ReportId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     reportTitle: {
       displayName: 'ReportTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalInfluenceEvents: {
+      displayName: 'TotalInfluenceEvents';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    totalNodesObserved: {
+      displayName: 'TotalNodesObserved';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +110,36 @@ export namespace generateCoverageReport {
   };
 
   /**
-   * Aggregate current observatory data into a new coverage report.
+   * Generate an aggregated coverage report across all observed institutional power nodes.
    */
   export interface Params {
+    readonly aggregateCoverageRatio?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly influenceEventCount?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly institutionCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reportId: ActionParam.PrimitiveType<'string'>;
+
     readonly reportTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalInfluenceEvents: ActionParam.PrimitiveType<'integer'>;
+
+    readonly totalNodesObserved: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace generateCoverageReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregate current observatory data into a new coverage report.
+     * Generate an aggregated coverage report across all observed institutional power nodes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateCoverageReport.Params,
@@ -132,29 +164,33 @@ export namespace generateCoverageReport {
 }
 
 /**
- * Aggregate current observatory data into a new coverage report.
+ * Generate an aggregated coverage report across all observed institutional power nodes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} [aggregateCoverageRatio]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [influenceEventCount]
- * @param {ActionParam.PrimitiveType<"integer">} institutionCount
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reportId
  * @param {ActionParam.PrimitiveType<"string">} reportTitle
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} totalInfluenceEvents
+ * @param {ActionParam.PrimitiveType<"integer">} totalNodesObserved
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateCoverageReport extends ActionDefinition<generateCoverageReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateCoverageReport';
-    description: 'Aggregate current observatory data into a new coverage report.';
+    description: 'Generate an aggregated coverage report across all observed institutional power nodes.';
     displayName: 'Generate Coverage Report';
     modifiedEntities: {
       CoverageReport: {
