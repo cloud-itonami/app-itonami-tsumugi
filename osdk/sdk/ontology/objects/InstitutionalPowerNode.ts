@@ -1,11 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InfluenceHistory } from './InfluenceHistory.js';
-import type { ScaleObservation } from './ScaleObservation.js';
+import type { InfluenceEvent } from './InfluenceEvent.js';
+import type { ScaleMetric } from './ScaleMetric.js';
 import type { DeclaredBanner } from './DeclaredBanner.js';
-import type { SocialPost } from './SocialPost.js';
 import type { CoverageReport } from './CoverageReport.js';
+import type { SocialPost } from './SocialPost.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,36 +21,44 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InstitutionalPower {
+export namespace InstitutionalPowerNode {
   export type PropertyKeys =
-    | 'activeSince'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'influenceWeight'
     | 'institutionName'
     | 'institutionType'
-    | 'isCurrentlyActive'
-    | 'powerLevel'
+    | 'isActive'
+    | 'lastObservedAt'
+    | 'ontologyVerificationState'
+    | 'postId'
+    | 'reportId'
+    | 'repositoryAnchorId'
+    | 'scaleTier'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authoredPosts: SocialPost.ObjectSet;
-    readonly coveringReport: $SingleLinkAccessor<CoverageReport>;
+    readonly authorNode: $SingleLinkAccessor<SocialPost>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly declaredBanners: DeclaredBanner.ObjectSet;
-    readonly influenceHistoryRecords: InfluenceHistory.ObjectSet;
-    readonly scaleObservations: ScaleObservation.ObjectSet;
+    readonly influenceEvents: InfluenceEvent.ObjectSet;
+    readonly report: $SingleLinkAccessor<CoverageReport>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly scaleMetrics: ScaleMetric.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveSince'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeSince: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +92,12 @@ export namespace InstitutionalPower {
     /**
      *   property status: active
      *
+     *   display name: 'InfluenceWeight'
+     */
+    readonly influenceWeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'InstitutionName'
      */
     readonly institutionName: $PropType['string'] | undefined;
@@ -94,15 +110,45 @@ export namespace InstitutionalPower {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrentlyActive'
+     *   display name: 'IsActive'
      */
-    readonly isCurrentlyActive: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PowerLevel'
+     *   display name: 'LastObservedAt'
      */
-    readonly powerLevel: $PropType['integer'] | undefined;
+    readonly lastObservedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostId'
+     */
+    readonly postId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReportId'
+     */
+    readonly reportId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScaleTier'
+     */
+    readonly scaleTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,35 +164,35 @@ export namespace InstitutionalPower {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InstitutionalPower, InstitutionalPower.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<InstitutionalPowerNode, InstitutionalPowerNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstitutionalPower.Props = keyof InstitutionalPower.Props,
-  > = $Osdk.Instance<InstitutionalPower, OPTIONS, K>;
+    K extends keyof InstitutionalPowerNode.Props = keyof InstitutionalPowerNode.Props,
+  > = $Osdk.Instance<InstitutionalPowerNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstitutionalPower.Props = keyof InstitutionalPower.Props,
+    K extends keyof InstitutionalPowerNode.Props = keyof InstitutionalPowerNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InstitutionalPower extends $ObjectTypeDefinition {
+export interface InstitutionalPowerNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InstitutionalPower';
+  apiName: 'InstitutionalPowerNode';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InstitutionalPower.ObjectSet;
-    props: InstitutionalPower.Props;
-    linksType: InstitutionalPower.Links;
-    strictProps: InstitutionalPower.StrictProps;
+    objectSet: InstitutionalPowerNode.ObjectSet;
+    props: InstitutionalPowerNode.Props;
+    linksType: InstitutionalPowerNode.Links;
+    strictProps: InstitutionalPowerNode.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'InstitutionalPower';
-    description: 'A public institution or organizational structure whose power position is tracked in the observatory.';
-    displayName: 'Institutional Power';
+    apiName: 'InstitutionalPowerNode';
+    description: 'A node in the institutional power graph representing an organization, agency, or structural entity within the itonami observatory scope.';
+    displayName: 'Institutional Power Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,17 +200,19 @@ export interface InstitutionalPower extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authoredPosts: $ObjectMetadata.Link<SocialPost, true>;
-      coveringReport: $ObjectMetadata.Link<CoverageReport, false>;
+      authorNode: $ObjectMetadata.Link<SocialPost, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       declaredBanners: $ObjectMetadata.Link<DeclaredBanner, true>;
-      influenceHistoryRecords: $ObjectMetadata.Link<InfluenceHistory, true>;
-      scaleObservations: $ObjectMetadata.Link<ScaleObservation, true>;
+      influenceEvents: $ObjectMetadata.Link<InfluenceEvent, true>;
+      report: $ObjectMetadata.Link<CoverageReport, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      scaleMetrics: $ObjectMetadata.Link<ScaleMetric, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -173,9 +221,9 @@ export interface InstitutionalPower extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveSince'
+       *   display name: 'CanonicalTargetId'
        */
-      activeSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,6 +257,12 @@ export interface InstitutionalPower extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'InfluenceWeight'
+       */
+      influenceWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'InstitutionName'
        */
       institutionName: $PropertyDef<'string', 'nullable', 'single'>;
@@ -221,15 +275,45 @@ export interface InstitutionalPower extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrentlyActive'
+       *   display name: 'IsActive'
        */
-      isCurrentlyActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PowerLevel'
+       *   display name: 'LastObservedAt'
        */
-      powerLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastObservedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostId'
+       */
+      postId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReportId'
+       */
+      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScaleTier'
+       */
+      scaleTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,7 +327,7 @@ export interface InstitutionalPower extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.InstitutionalPower';
+    rid: 'ri.InstitutionalPowerNode';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -251,13 +335,13 @@ export interface InstitutionalPower extends $ObjectTypeDefinition {
   };
 }
 
-export const InstitutionalPower = {
+export const InstitutionalPowerNode = {
   type: 'object',
-  apiName: 'InstitutionalPower',
+  apiName: 'InstitutionalPowerNode',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InstitutionalPower',
+    rid: 'ri.InstitutionalPowerNode',
   },
-} satisfies InstitutionalPower & { internalDoNotUseMetadata: { rid: string } } as InstitutionalPower;
+} satisfies InstitutionalPowerNode & { internalDoNotUseMetadata: { rid: string } } as InstitutionalPowerNode;

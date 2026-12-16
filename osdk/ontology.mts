@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tsumugi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objInstitutionalPower = defineObject({
-  apiName: "InstitutionalPower",
-  displayName: "Institutional Power",
-  pluralDisplayName: "Institutional Powers",
-  description: "A public institution or organizational structure whose power position is tracked in the observatory.",
+export const objInstitutionalPowerNode = defineObject({
+  apiName: "InstitutionalPowerNode",
+  displayName: "Institutional Power Node",
+  pluralDisplayName: "Institutional Power Nodes",
+  description: "A node in the institutional power graph representing an organization, agency, or structural entity within the itonami observatory scope.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,61 +136,77 @@ export const objInstitutionalPower = defineObject({
     entityId: str(),
     institutionName: str(),
     institutionType: str(),
-    powerLevel: int(),
-    activeSince: ts(),
-    isCurrentlyActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    influenceWeight: dbl(),
+    scaleTier: str(),
+    lastObservedAt: ts(),
+    isActive: bool(),
+    reportId: str(),
+    postId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objInfluenceHistory = defineObject({
-  apiName: "InfluenceHistory",
-  displayName: "Influence History",
-  pluralDisplayName: "Influence Historys",
-  description: "A record of influence events or patterns associated with institutional actors over time.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objInfluenceEvent = defineObject({
+  apiName: "InfluenceEvent",
+  displayName: "Influence Event",
+  pluralDisplayName: "Influence Events",
+  description: "A discrete event in the influence-history stream capturing a change in information flow or institutional interaction.",
+  primaryKeyPropertyApiName: "eventId",
+  titlePropertyApiName: "eventId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    influenceSource: str(),
-    influenceTarget: str(),
-    influenceWeight: dbl(),
+    eventId: str(),
+    sourceNodeId: str(),
+    targetNodeId: str(),
+    eventCategory: str(),
+    magnitude: dbl(),
     occurredAt: ts(),
     isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objScaleObservation = defineObject({
-  apiName: "ScaleObservation",
-  displayName: "Scale Observation",
-  pluralDisplayName: "Scale Observations",
-  description: "A measurement of scale metrics for institutional structures or information networks.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objScaleMetric = defineObject({
+  apiName: "ScaleMetric",
+  displayName: "Scale Metric",
+  pluralDisplayName: "Scale Metrics",
+  description: "A computed metric representing the scale and reach of an institutional power node or influence pathway.",
+  primaryKeyPropertyApiName: "metricId",
+  titlePropertyApiName: "metricId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    metricId: str(),
+    nodeId: str(),
+    reachCount: int(),
+    depthLevel: int(),
+    coverageRatio: dbl(),
+    computedAt: ts(),
+    isStale: bool(),
     entityId: str(),
-    observedEntityId: str(),
-    scaleMetric: str(),
-    scaleValue: dbl(),
-    observedAt: ts(),
-    isAnomalous: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,45 +216,24 @@ export const objDeclaredBanner = defineObject({
   apiName: "DeclaredBanner",
   displayName: "Declared Banner",
   pluralDisplayName: "Declared Banners",
-  description: "A publicly declared banner or statement of position by an institution or actor.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A published banner declaration within the tsumugi observatory, representing a formal statement or disclosure.",
+  primaryKeyPropertyApiName: "bannerId",
+  titlePropertyApiName: "bannerId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    bannerId: str(),
     bannerText: str(),
-    declaringEntityId: str(),
-    declaredAt: ts(),
-    isRetracted: bool(),
-    bannerCategory: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSocialPost = defineObject({
-  apiName: "SocialPost",
-  displayName: "Social Post",
-  pluralDisplayName: "Social Posts",
-  description: "A social media post tracked through the state machine for influence analysis.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
+    declaringNodeId: str(),
+    publishedAt: ts(),
+    isActive: bool(),
     entityId: str(),
-    postContent: str(),
-    authorEntityId: str(),
-    postedAt: ts(),
-    engagementScore: dbl(),
-    isFlagged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,76 +243,108 @@ export const objCoverageReport = defineObject({
   apiName: "CoverageReport",
   displayName: "Coverage Report",
   pluralDisplayName: "Coverage Reports",
-  description: "An aggregated coverage report summarizing observatory findings across institutions and influence patterns.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "An aggregated report summarizing institutional coverage and information flow across the observatory scope.",
+  primaryKeyPropertyApiName: "reportId",
+  titlePropertyApiName: "reportId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    reportId: str(),
     reportTitle: str(),
+    totalNodesObserved: int(),
+    totalInfluenceEvents: int(),
+    aggregateCoverageRatio: dbl(),
     generatedAt: ts(),
-    institutionCount: int(),
-    influenceEventCount: int(),
     isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkInstitutionHasInfluenceHistory = defineLink({
-  apiName: "institutionHasInfluenceHistory",
+export const objSocialPost = defineObject({
+  apiName: "SocialPost",
+  displayName: "Social Post",
+  pluralDisplayName: "Social Posts",
+  description: "A social media post ingested from ATProto institutional feeds for influence analysis.",
+  primaryKeyPropertyApiName: "postId",
+  titlePropertyApiName: "postId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    postId: str(),
+    postContent: str(),
+    authorNodeId: str(),
+    postedAt: ts(),
+    isFlagged: bool(),
+    flagReason: str(),
+    ingestedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkInstitutionalPowerNodeHasInfluenceEvent = defineLink({
+  apiName: "institutionalPowerNodeHasInfluenceEvent",
   one: {
-    object: objInstitutionalPower,
+    object: objInstitutionalPowerNode,
     metadata: {
-      apiName: "influenceHistoryRecords",
-      displayName: "influenceHistoryRecords",
-      pluralDisplayName: "influenceHistoryRecords",
+      apiName: "influenceEvents",
+      displayName: "influenceEvents",
+      pluralDisplayName: "influenceEvents",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objInfluenceHistory,
+    object: objInfluenceEvent,
     metadata: {
-      apiName: "sourceInstitution",
-      displayName: "sourceInstitution",
-      pluralDisplayName: "sourceInstitution",
+      apiName: "sourceNode",
+      displayName: "sourceNode",
+      pluralDisplayName: "sourceNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkInstitutionHasScaleObservation = defineLink({
-  apiName: "institutionHasScaleObservation",
+export const linkInstitutionalPowerNodeHasScaleMetric = defineLink({
+  apiName: "institutionalPowerNodeHasScaleMetric",
   one: {
-    object: objInstitutionalPower,
+    object: objInstitutionalPowerNode,
     metadata: {
-      apiName: "scaleObservations",
-      displayName: "scaleObservations",
-      pluralDisplayName: "scaleObservations",
+      apiName: "scaleMetrics",
+      displayName: "scaleMetrics",
+      pluralDisplayName: "scaleMetrics",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objScaleObservation,
+    object: objScaleMetric,
     metadata: {
-      apiName: "observedInstitution",
-      displayName: "observedInstitution",
-      pluralDisplayName: "observedInstitution",
+      apiName: "node",
+      displayName: "node",
+      pluralDisplayName: "node",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkInstitutionDeclaredBanner = defineLink({
-  apiName: "institutionDeclaredBanner",
+export const linkInstitutionalPowerNodeDeclaredBanner = defineLink({
+  apiName: "institutionalPowerNodeDeclaredBanner",
   one: {
-    object: objInstitutionalPower,
+    object: objInstitutionalPowerNode,
     metadata: {
       apiName: "declaredBanners",
       displayName: "declaredBanners",
@@ -284,19 +355,42 @@ export const linkInstitutionDeclaredBanner = defineLink({
   toMany: {
     object: objDeclaredBanner,
     metadata: {
-      apiName: "declaringInstitution",
-      displayName: "declaringInstitution",
-      pluralDisplayName: "declaringInstitution",
+      apiName: "declaringNode",
+      displayName: "declaringNode",
+      pluralDisplayName: "declaringNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSocialPostAuthoredByInstitution = defineLink({
-  apiName: "socialPostAuthoredByInstitution",
+export const linkCoverageReportCoversInstitutionalPowerNode = defineLink({
+  apiName: "coverageReportCoversInstitutionalPowerNode",
   one: {
-    object: objInstitutionalPower,
+    object: objCoverageReport,
+    metadata: {
+      apiName: "coveredNodes",
+      displayName: "coveredNodes",
+      pluralDisplayName: "coveredNodes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objInstitutionalPowerNode,
+    metadata: {
+      apiName: "report",
+      displayName: "report",
+      pluralDisplayName: "report",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "reportId",
+});
+
+export const linkSocialPostAuthoredByInstitutionalPowerNode = defineLink({
+  apiName: "socialPostAuthoredByInstitutionalPowerNode",
+  one: {
+    object: objSocialPost,
     metadata: {
       apiName: "authoredPosts",
       displayName: "authoredPosts",
@@ -305,51 +399,74 @@ export const linkSocialPostAuthoredByInstitution = defineLink({
     },
   },
   toMany: {
-    object: objSocialPost,
+    object: objInstitutionalPowerNode,
     metadata: {
-      apiName: "authorInstitution",
-      displayName: "authorInstitution",
-      pluralDisplayName: "authorInstitution",
+      apiName: "authorNode",
+      displayName: "authorNode",
+      pluralDisplayName: "authorNode",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "postId",
 });
 
-export const linkCoverageReportCoversInstitution = defineLink({
-  apiName: "coverageReportCoversInstitution",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tsumugiInfluenceObservatoryToRepositoryAnchor",
   one: {
-    object: objCoverageReport,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "coveredInstitutions",
-      displayName: "coveredInstitutions",
-      pluralDisplayName: "coveredInstitutions",
+      apiName: "tsumugiInfluenceObservatoryGovernedRecords",
+      displayName: "tsumugiInfluenceObservatoryGovernedRecords",
+      pluralDisplayName: "tsumugiInfluenceObservatoryGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objInstitutionalPower,
+    object: objInstitutionalPowerNode,
     metadata: {
-      apiName: "coveringReport",
-      displayName: "coveringReport",
-      pluralDisplayName: "coveringReport",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "tsumugiInfluenceObservatoryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tsumugiInfluenceObservatoryDomainItems",
+      displayName: "tsumugiInfluenceObservatoryDomainItems",
+      pluralDisplayName: "tsumugiInfluenceObservatoryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objInstitutionalPowerNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionIngestInfluenceEvent = defineCreateObjectAction({
-  objectType: objInfluenceHistory,
+  objectType: objInfluenceEvent,
   apiName: "ingest-influence-event",
   displayName: "Ingest Influence Event",
-  description: "Ingest a new influence event record from an external data source into the observatory.",
+  description: "Ingest a new influence event from the ATProto institutional feed into the observatory.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    influenceSource: reqStr(),
-    influenceTarget: reqStr(),
-    influenceWeight: reqDbl(),
+    eventId: reqStr(),
+    sourceNodeId: reqStr(),
+    targetNodeId: reqStr(),
+    eventCategory: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,16 +476,16 @@ export const actionIngestInfluenceEvent = defineCreateObjectAction({
 });
 
 export const actionAnalyzeScaleMetrics = defineCreateObjectAction({
-  objectType: objScaleObservation,
+  objectType: objScaleMetric,
   apiName: "analyze-scale-metrics",
   displayName: "Analyze Scale Metrics",
-  description: "Run scale analysis on observed entities and produce updated scale observation records.",
+  description: "Recompute scale metrics for an institutional power node based on current influence graph state.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    observedEntityId: reqStr(),
-    scaleMetric: reqStr(),
-    scaleValue: reqDbl(),
+    metricId: reqStr(),
+    nodeId: reqStr(),
+    reachCount: reqInt(),
+    depthLevel: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +498,13 @@ export const actionPublishDeclaredBanner = defineCreateObjectAction({
   objectType: objDeclaredBanner,
   apiName: "publish-declared-banner",
   displayName: "Publish Declared Banner",
-  description: "Publish a newly declared banner to the observatory record.",
+  description: "Publish a declared banner after validation digest verification passes.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    bannerId: reqStr(),
     bannerText: reqStr(),
-    declaringEntityId: reqStr(),
-    declaredAt: reqTs(),
+    declaringNodeId: reqStr(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +517,13 @@ export const actionGenerateCoverageReport = defineCreateObjectAction({
   objectType: objCoverageReport,
   apiName: "generate-coverage-report",
   displayName: "Generate Coverage Report",
-  description: "Aggregate current observatory data into a new coverage report.",
+  description: "Generate an aggregated coverage report across all observed institutional power nodes.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    reportId: reqStr(),
     reportTitle: reqStr(),
-    generatedAt: reqTs(),
-    institutionCount: reqInt(),
+    totalNodesObserved: reqInt(),
+    totalInfluenceEvents: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,12 +536,12 @@ export const actionFlagSocialPost = defineCreateObjectAction({
   objectType: objSocialPost,
   apiName: "flag-social-post",
   displayName: "Flag Social Post",
-  description: "Flag a social post for further review based on influence analysis signals.",
+  description: "Flag a social post for review based on institutional influence analysis criteria.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    postId: reqStr(),
     postContent: reqStr(),
-    authorEntityId: reqStr(),
+    authorNodeId: reqStr(),
     postedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstitutionalPower } from './InstitutionalPower.js';
+import type { InstitutionalPowerNode } from './InstitutionalPowerNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,33 @@ import type {
 
 export namespace DeclaredBanner {
   export type PropertyKeys =
-    | 'bannerCategory'
+    | 'bannerId'
     | 'bannerText'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'declaredAt'
-    | 'declaringEntityId'
+    | 'declaringNodeId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRetracted'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaringInstitution: $SingleLinkAccessor<InstitutionalPower>;
+    readonly declaringNode: $SingleLinkAccessor<InstitutionalPowerNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BannerCategory'
+     *   display name: 'BannerId'
      */
-    readonly bannerCategory: $PropType['string'] | undefined;
+    readonly bannerId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -50,21 +53,21 @@ export namespace DeclaredBanner {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeclaredAt'
+     *   display name: 'DeclaringNodeId'
      */
-    readonly declaredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeclaringEntityId'
-     */
-    readonly declaringEntityId: $PropType['string'] | undefined;
+    readonly declaringNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,7 +79,7 @@ export namespace DeclaredBanner {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'];
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +95,27 @@ export namespace DeclaredBanner {
     /**
      *   property status: active
      *
-     *   display name: 'IsRetracted'
+     *   display name: 'IsActive'
      */
-    readonly isRetracted: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface DeclaredBanner extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DeclaredBanner';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'bannerId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DeclaredBanner.ObjectSet;
     props: DeclaredBanner.Props;
     linksType: DeclaredBanner.Links;
     strictProps: DeclaredBanner.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'bannerId';
     apiName: 'DeclaredBanner';
-    description: 'A publicly declared banner or statement of position by an institution or actor.';
+    description: 'A published banner declaration within the tsumugi observatory, representing a formal statement or disclosure.';
     displayName: 'Declared Banner';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,24 @@ export interface DeclaredBanner extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringInstitution: $ObjectMetadata.Link<InstitutionalPower, false>;
+      declaringNode: $ObjectMetadata.Link<InstitutionalPowerNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'bannerId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BannerCategory'
+       *   display name: 'BannerId'
        */
-      bannerCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      bannerId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +194,21 @@ export interface DeclaredBanner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeclaredAt'
+       *   display name: 'DeclaringNodeId'
        */
-      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeclaringEntityId'
-       */
-      declaringEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      declaringNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,7 +220,7 @@ export interface DeclaredBanner extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +236,27 @@ export interface DeclaredBanner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRetracted'
+       *   display name: 'IsActive'
        */
-      isRetracted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface DeclaredBanner extends $ObjectTypeDefinition {
     };
     rid: 'ri.DeclaredBanner';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'bannerId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const DeclaredBanner = {
   type: 'object',
   apiName: 'DeclaredBanner',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'bannerId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DeclaredBanner',

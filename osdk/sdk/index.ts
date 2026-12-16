@@ -13,9 +13,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CoverageReport,
   DeclaredBanner,
-  InfluenceHistory,
-  InstitutionalPower,
-  ScaleObservation,
+  RepositoryAnchor,
+  InfluenceEvent,
+  InstitutionalPowerNode,
+  SekaiShushuDomain,
+  ScaleMetric,
   SocialPost,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
